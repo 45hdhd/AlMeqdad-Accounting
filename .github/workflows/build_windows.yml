@@ -1,0 +1,45 @@
+name: Build Al-Meqdad Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PyInstaller & Pillow
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller pillow
+
+      - name: Convert logo to ICO if present
+        shell: cmd
+        run: |
+          if exist 1000817079.png (
+            python -c "from PIL import Image; img = Image.open('1000817079.png'); img.save('logo.ico', format='ICO', sizes=[(256,256),(128,128),(64,64),(32,32)])"
+          )
+
+      - name: Build EXE (No Console / Windowed)
+        shell: cmd
+        run: |
+          if exist logo.ico (
+            pyinstaller --onefile --windowed --noconsole --name "Al_Meqdad_Accounting" --icon="logo.ico" --add-data "1000817079.png;." Al_Meqdad_Pro.pyw
+          ) else (
+            pyinstaller --onefile --windowed --noconsole --name "Al_Meqdad_Accounting" Al_Meqdad_Pro.pyw
+          )
+
+      - name: Upload EXE Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Al_Meqdad_Accounting_Windows_EXE
+          path: dist/Al_Meqdad_Accounting.exe
