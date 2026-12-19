@@ -236,11 +236,9 @@ class AlMeqdadApp:
 
         info = tk.Frame(self.content, bg="white", bd=1, relief="solid", padx=18, pady=16)
         info.pack(fill="x", pady=16)
-        tk.Label(info, text=f"مسار قاعدة البيانات التلقائي (دائم ولا يُحذف عند التحديث):
-{DB_PATH}",
+                tk.Label(info, text="مسار قاعدة البيانات التلقائي (دائم ولا يُحذف عند التحديث):\n" + DB_PATH,
                  font=("Tahoma", 10), fg=TEXT_DARK, bg="white", justify="right").pack(anchor="e")
-        tk.Label(info, text=f"مجلد النسخ الاحتياطية التلقائي:
-{BACKUP_DIR}",
+        tk.Label(info, text="مجلد النسخ الاحتياطية التلقائي:\n" + BACKUP_DIR,
                  font=("Tahoma", 10), fg=TEAL, bg="white", justify="right").pack(anchor="e", pady=(8, 0))
 
     def show_invoices(self):
